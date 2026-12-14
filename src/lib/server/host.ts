@@ -176,7 +176,7 @@ export function buildHostMessage(c: HostCtx): { system: string; user: string; ma
   const best = c.bestStyles.length ? ` Lines in these styles have landed best with players lately: ${c.bestStyles.join(", ")}.` : "";
   return {
     system: HOST_PERSONA + best,
-    user: `${lines.join("\n")}\n\nStyle for this line: ${style}.\nTask: ${task}`,
+    user: `${lines.join("\n")}\n\nStyle for this line: ${style}.\nTask: ${task}\nThe word limit is hard: it is a subtitle on screen. One or two short sentences, no more.`,
     maxTokens,
   };
 }

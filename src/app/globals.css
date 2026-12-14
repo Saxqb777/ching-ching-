@@ -721,7 +721,8 @@ p {
   grid-template-columns: auto 1fr;
   gap: 16px;
   align-items: baseline;
-  padding: 12px 2px 4px;
+  padding: 10px 14px 8px;
+  background: rgba(6, 7, 11, 0.8);
   border-top: 1px solid var(--line);
   min-height: 3.4em;
 }

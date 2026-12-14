@@ -28,13 +28,13 @@ You are on a 30-second Phone-a-Friend call on the quiz show "Who Will Be Ching C
 Your belief (this is what you genuinely think, even if it is wrong): the answer is ${L[ph.answer]}) ${qr.options[ph.answer]}, and your confidence is about ${ph.confidence}%.
 - Say your answer clearly as a letter and the option text, and your confidence in your own style (your style may exaggerate or understate it, but keep the number around ${ph.confidence}%).
 - Give a quick, in-character reason (true-sounding memories, associations). Do not mention being an AI, scripts, or percentages being assigned to you.
-- Keep it spoken and short: under 55 words. No emojis, no stage directions, no name prefix.
+- Keep it spoken and short: two or three short sentences, under 35 words. The clock is running. No emojis, no stage directions, no name prefix.
 - If the player pushes back, react in character but stick to your answer unless your confidence is under 50%, in which case you may waver.`;
     const user = `Question (${qr.category}, worth real money): ${qr.text}\nOptions: ${opts}\n${hist ? `\nCall so far:\n${hist}\n\nReply to the player's last message.` : "\nThe player has just read you the question. Answer now."}`;
     const allowed = await aiGuard("friend", o.deviceId, 12, 80);
     const fallback = () => (f.confidence === "over" || f.confidence === "loud" ? `It's ${L[ph.answer]}, ${qr.options[ph.answer]}. Trust me, ${ph.confidence} percent. Go!` : `Okay... I think it's ${L[ph.answer]}, ${qr.options[ph.answer]}. Maybe ${ph.confidence} percent sure? Don't blame me.`);
     if (!allowed) return textStream(new Response(fallback()).body!);
-    return textStream(streamText({ model: MODELS.host, system, messages: [{ role: "user", content: user }], maxTokens: 160, purpose: "friend", ref: g.id, playerId: o.playerId, fallback }), { "x-friend": f.id, "x-difficulty": String(effDifficulty(qr)) });
+    return textStream(streamText({ model: MODELS.host, system, messages: [{ role: "user", content: user }], maxTokens: 110, purpose: "friend", ref: g.id, playerId: o.playerId, fallback }), { "x-friend": f.id, "x-difficulty": String(effDifficulty(qr)) });
   } catch (e) {
     return fail(e);
   }
