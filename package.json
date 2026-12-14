@@ -21,6 +21,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.187.0",
+    "server-only": "^0.0.1",
     "tsx": "^4.23.16",
     "typescript": "^5"
   }

@@ -148,3 +148,20 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   count         INT NOT NULL DEFAULT 0,
   updated_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- ============ additions (v2) ============
+ALTER TABLE games ADD COLUMN IF NOT EXISTS device_id TEXT;
+ALTER TABLE games ADD COLUMN IF NOT EXISTS q_plan INT[];
+ALTER TABLE games ADD COLUMN IF NOT EXISTS topic TEXT;
+ALTER TABLE games ADD COLUMN IF NOT EXISTS party_name TEXT;
+ALTER TABLE games ADD COLUMN IF NOT EXISTS total_ms INT NOT NULL DEFAULT 0;
+ALTER TABLE games ADD COLUMN IF NOT EXISTS last_line TEXT;
+CREATE INDEX IF NOT EXISTS games_daily_idx ON games (daily_date, prize_aed DESC) WHERE mode = 'daily';
+CREATE INDEX IF NOT EXISTS games_device_idx ON games (device_id);
+ALTER TABLE players ADD COLUMN IF NOT EXISTS pin_hash TEXT;
+ALTER TABLE players ADD COLUMN IF NOT EXISTS code TEXT UNIQUE;
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS topic TEXT;
+ALTER TABLE game_answers ADD COLUMN IF NOT EXISTS hesitation JSONB;
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS check2_answer_index SMALLINT;
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS check2_confidence SMALLINT;
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS check2_issues TEXT;

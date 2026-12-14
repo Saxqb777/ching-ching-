@@ -1,0 +1,11 @@
+import { sql } from "./lib";
+const byLevel = await sql`SELECT difficulty d, count(*) FILTER (WHERE status='verified')::int v, count(*)::int n FROM questions GROUP BY 1 ORDER BY 1`;
+console.log("level verified/total:", byLevel.map((r: any) => `${r.d}:${r.v}/${r.n}`).join("  "));
+const byCat = await sql`SELECT category c, count(*) FILTER (WHERE status='verified')::int v, count(*)::int n FROM questions GROUP BY 1 ORDER BY 1`;
+console.log("category verified/total:", byCat.map((r: any) => `${r.c}:${r.v}/${r.n}`).join(" | "));
+const est = await sql`SELECT difficulty d, round(avg(check_difficulty)::numeric,1) est FROM questions WHERE status='verified' GROUP BY 1 ORDER BY 1`;
+console.log("gen vs checker difficulty:", est.map((r: any) => `${r.d}->${r.est}`).join(" "));
+const thin = await sql`SELECT category, difficulty, count(*)::int v FROM questions WHERE status='verified' GROUP BY 1,2 HAVING count(*) < 22 ORDER BY 3`;
+console.log("thin buckets (<22):", thin.length, thin.slice(0, 30).map((r: any) => `${r.category}/${r.difficulty}:${r.v}`).join(", "));
+const samples = await sql`SELECT difficulty, category, text, options->>correct_index::int AS a, check_reason, check_issues FROM questions WHERE status='rejected' ORDER BY random() LIMIT 8`;
+for (const s of samples as any[]) console.log("REJ", s.difficulty, s.category, s.check_reason, "|", s.text, "|", s.check_issues);
